@@ -119,58 +119,59 @@ data class SsplColorTokens(
 val LightSsplColors = SsplColorTokens()
 
 /**
- * Dark palette — neutral cool greys (not navy), soft text-level blue, deep solid blue fills,
- * no glow. Surfaces step up in lightness for elevation instead of relying on shadows.
+ * Dark palette — "SSPL midnight": deep navy surfaces (blue family, not neutral grey),
+ * the header keeps a recognisable SSPL blue gradient, cobalt filled buttons with white text,
+ * bright brand-blue links/icons. Surfaces step up in lightness for elevation.
  */
 val DarkSsplColors = SsplColorTokens(
     isDark = true,
     // Brand / actions
-    primary = Color(0xFF8DB8F2),          // links, icons, selected text
-    primaryDark = Color(0xFF1B2533),
-    tertiary = Color(0xFF0B0F14),
-    accent = Color(0xFF86C5D8),           // muted teal, used sparingly
-    secondary = Color(0xFFA9C6EC),
-    primaryLight = Color(0xFFA9C6EC),
-    primaryContainer = Color(0xFF1C2735),
-    onPrimaryContainer = Color(0xFFCFE0F6),
-    buttonStart = Color(0xFF2C67AD),
-    buttonEnd = Color(0xFF3471B8),
-    // Surfaces (elevation = lighter)
-    background = Color(0xFF0E1116),
-    surface = Color(0xFF161B22),
-    surfaceElevated = Color(0xFF1D232C),
-    surfaceTint = Color(0xFF1A212B),
-    boxColor = Color(0xFF1B2129),
-    border = Color(0xFF262D37),
-    divider = Color(0xFF1F252E),
+    primary = Color(0xFF7DB4FF),          // links, icons, selected text
+    primaryDark = Color(0xFF0A1A30),
+    tertiary = Color(0xFF071022),
+    accent = Color(0xFF4CC3E0),           // Lancet cyan, softened
+    secondary = Color(0xFF9CC4F5),
+    primaryLight = Color(0xFF9CC4F5),
+    primaryContainer = Color(0xFF16305A),
+    onPrimaryContainer = Color(0xFFD3E5FF),
+    buttonStart = Color(0xFF1C64C2),
+    buttonEnd = Color(0xFF2E84E8),
+    // Surfaces (navy, elevation = lighter)
+    background = Color(0xFF09111E),
+    surface = Color(0xFF101B2D),
+    surfaceElevated = Color(0xFF162338),
+    surfaceTint = Color(0xFF132239),
+    boxColor = Color(0xFF14203A),
+    border = Color(0xFF213049),
+    divider = Color(0xFF19263C),
     // Text
-    heading = Color(0xFFE7EBF0),
-    body = Color(0xFFB3BCC8),
-    muted = Color(0xFF808B99),
-    // Status (desaturated for dark)
-    success = Color(0xFF6CC495),
-    successContainer = Color(0xFF15261D),
-    warning = Color(0xFFE1AE5B),
-    warningContainer = Color(0xFF2A2215),
-    error = Color(0xFFEE867D),
-    errorContainer = Color(0xFF2D1A19),
-    info = Color(0xFF86C5D8),
-    infoContainer = Color(0xFF15242A),
+    heading = Color(0xFFEAF1FA),
+    body = Color(0xFFB4C3D6),
+    muted = Color(0xFF8093AB),
+    // Status (desaturated, navy-tinted containers)
+    success = Color(0xFF5FD39A),
+    successContainer = Color(0xFF0F2A25),
+    warning = Color(0xFFF0B860),
+    warningContainer = Color(0xFF2A2416),
+    error = Color(0xFFFF8A80),
+    errorContainer = Color(0xFF2E1A22),
+    info = Color(0xFF6FD0EA),
+    infoContainer = Color(0xFF0E2A38),
     // On-colours
-    onPrimary = Color(0xFF0E1116),
-    onSurface = Color(0xFFE7EBF0),
-    onBackground = Color(0xFFB3BCC8),
+    onPrimary = Color(0xFF09111E),
+    onSurface = Color(0xFFEAF1FA),
+    onBackground = Color(0xFFB4C3D6),
     // Skeleton
-    skeletonBase = Color(0xFF1B2129),
-    skeletonHighlight = Color(0xFF242B35),
-    // Header: quiet deep blue-grey, no neon
-    gradientStart = Color(0xFF111821),
-    gradientMid = Color(0xFF15202D),
-    gradientEnd = Color(0xFF1B2C42),
-    heroAccent = Color(0xFF9DB9DA),
-    heroChip = Color(0xFF243245),
-    onHeroChip = Color(0xFFDCE7F5),
-    decorAlpha = 0.45f,
+    skeletonBase = Color(0xFF15223A),
+    skeletonHighlight = Color(0xFF1F2F4B),
+    // Header: deep SSPL blue gradient (darker than light mode, still clearly brand blue)
+    gradientStart = Color(0xFF071A36),
+    gradientMid = Color(0xFF0C3366),
+    gradientEnd = Color(0xFF1553A0),
+    heroAccent = Color(0xFFA8D8F0),
+    heroChip = Color(0xFF1B3A66),
+    onHeroChip = Color(0xFFE3EEFF),
+    decorAlpha = 0.6f,
     shadow = Color(0xFF000000)
 )
 
@@ -293,9 +294,9 @@ fun ssplMaterialColorScheme(tokens: SsplColorTokens): ColorScheme {
             onError = Color.White,
             errorContainer = tokens.errorContainer,
             onErrorContainer = tokens.error,
-            inverseSurface = Color(0xFFE7EBF0),
-            inverseOnSurface = Color(0xFF161B22),
-            inversePrimary = Color(0xFF2C67AD),
+            inverseSurface = Color(0xFFEAF1FA),
+            inverseOnSurface = Color(0xFF101B2D),
+            inversePrimary = Color(0xFF1C64C2),
             scrim = Color(0xCC000000)
         )
     } else {
